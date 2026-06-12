@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="summary-panel" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Personal Expense Tracker</p>
+          <h1 id="app-title">Expenses</h1>
+        </div>
+        <div class="total-box" aria-live="polite">
+          <span>Total spend</span>
+          <strong id="totalSpend">0</strong>
+        </div>
+      </section>
+
+      <section class="tracker-layout">
+        <form class="expense-form" id="expenseForm">
+          <h2>Add Expense</h2>
+          <label>
+            Amount
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="250" required>
+          </label>
+          <label>
+            Description
+            <input id="description" name="description" type="text" maxlength="80" placeholder="Dinner" required>
+          </label>
+          <label>
+            Category
+            <input id="category" name="category" type="text" maxlength="40" placeholder="Food" required>
+          </label>
+          <label>
+            Date
+            <input id="date" name="date" type="date" required>
+          </label>
+          <button type="submit">Add Expense</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+
+        <section class="expense-list" aria-labelledby="expense-list-title">
+          <div class="list-header">
+            <h2 id="expense-list-title">All Expenses</h2>
+            <button class="secondary-button" id="clearExpenses" type="button">Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th class="amount-column">Amount</th>
+                  <th class="action-column">Delete</th>
+                </tr>
+              </thead>
+              <tbody id="expenseRows"></tbody>
+            </table>
+            <p class="empty-state" id="emptyState">No expenses added yet.</p>
+          </div>
+        </section>
+
+        <section class="category-totals" aria-labelledby="category-totals-title">
+          <h2 id="category-totals-title">Category Totals</h2>
+          <div id="categoryTotals" class="category-total-list"></div>
+          <p class="empty-state" id="categoryEmptyState">No category totals yet.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
